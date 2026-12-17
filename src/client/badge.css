@@ -1,0 +1,21 @@
+/* Additive dock contribution: keep the owner's context meter before the badge. */
+.szgmc-status-badge {
+  order: 2;
+  min-width: 0;
+  max-width: 100%;
+  font-size: inherit;
+  color: var(--dsw-alias-label-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: help;
+}
+/* Narrow docks wrap rather than squeezing the shipped statistics or overflowing. */
+:has(> .szgmc-status-badge) {
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+/* Scope ordering strictly to a dock that contains this plugin's contribution. */
+:has(> .szgmc-status-badge) > :last-child:not(.szgmc-status-badge) {
+  order: 1;
+}

@@ -1,0 +1,249 @@
+/*
+ * 多模型使用顺序 · 样式（浏览器半边）。
+ *
+ * 配色走 dsh 主题 token（--dsw-*，带 fallback），明暗主题都跟随；
+ * 只有「实时/离线」这类状态语义色保留字面值（它们是状态语义，不是主题面）。
+ *
+ * 布局约束：设置页内容区宽度由 shell 决定，这里只做「卡片 + 自适应行」，
+ * 每行用 grid 让供应商/模型两个下拉吃掉剩余宽度，窄屏也能用。
+ */
+
+.szgmc-root {
+  container-type: inline-size;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 2px 24px;
+  color: var(--dsw-alias-label-primary, inherit);
+  font-size: 12.5px;
+}
+
+/* ── 头部 ───────────────────────────────────────────── */
+.szgmc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.szgmc-head-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-right: auto;
+  max-width: 720px;
+}
+
+.szgmc-head-title h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.szgmc-head-title p {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}
+
+.szgmc-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--dsw-alias-border-secondary, #d8dae0);
+  color: var(--dsw-alias-label-secondary, #6b7280);
+  white-space: nowrap;
+}
+
+.szgmc-badge-live {
+  color: #16a34a;
+  border-color: #16a34a55;
+}
+
+/* ── 提示条 ─────────────────────────────────────────── */
+.szgmc-notice,
+.szgmc-error {
+  padding: 8px 10px;
+  border-radius: 6px;
+  line-height: 1.5;
+}
+
+.szgmc-notice {
+  background: var(--dsw-alias-bg-fill-subtle, #f6f7f9);
+  border: 1px solid var(--dsw-alias-border-secondary, #d8dae0);
+}
+
+.szgmc-error {
+  color: #b91c1c;
+  border: 1px solid #b91c1c55;
+  background: #b91c1c0d;
+}
+
+/* ── 卡片 ───────────────────────────────────────────── */
+.szgmc-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--dsw-alias-border-secondary, #d8dae0);
+  background: var(--dsw-alias-bg-fill, transparent);
+}
+
+.szgmc-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.szgmc-card-title {
+  font-weight: 600;
+  margin-right: auto;
+}
+
+.szgmc-card-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.szgmc-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.szgmc-hint {
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}
+
+.szgmc-empty {
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+  background: var(--dsw-alias-bg-fill-subtle, #f6f7f9);
+}
+
+/* ── 链编辑器 ───────────────────────────────────────── */
+.szgmc-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.szgmc-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) auto repeat(3, 28px);
+  align-items: center;
+  gap: 6px;
+}
+
+.szgmc-ordinal {
+  text-align: center;
+  font-weight: 600;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}
+
+.szgmc-select {
+  width: 100%;
+  min-width: 0;
+  padding: 5px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--dsw-alias-border-secondary, #d8dae0);
+  background: var(--dsw-alias-bg-fill, transparent);
+  color: inherit;
+  font-size: 12.5px;
+}
+
+.szgmc-select:disabled {
+  opacity: 0.6;
+}
+
+/* ── 按钮 ───────────────────────────────────────────── */
+.szgmc-btn {
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--dsw-alias-border-secondary, #d8dae0);
+  background: var(--dsw-alias-bg-fill, transparent);
+  color: inherit;
+  font-size: 12.5px;
+}
+
+.szgmc-btn:hover:not(:disabled) {
+  border-color: var(--dsw-alias-brand-primary, #2563eb);
+}
+
+.szgmc-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.szgmc-btn-primary {
+  color: #fff;
+  border-color: var(--dsw-alias-brand-primary, #2563eb);
+  background: var(--dsw-alias-brand-primary, #2563eb);
+}
+
+.szgmc-icon-btn {
+  width: 28px;
+  height: 26px;
+  padding: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--dsw-alias-border-secondary, #d8dae0);
+  background: var(--dsw-alias-bg-fill, transparent);
+  color: inherit;
+}
+
+.szgmc-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.szgmc-icon-danger:hover:not(:disabled) {
+  color: #b91c1c;
+  border-color: #b91c1c;
+}
+
+/* ── 表格 ───────────────────────────────────────────── */
+.szgmc-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.szgmc-table th,
+.szgmc-table td {
+  padding: 5px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--dsw-alias-border-secondary, #d8dae0);
+  vertical-align: middle;
+}
+
+.szgmc-table th {
+  font-weight: 600;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}
+
+.szgmc-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  word-break: break-all;
+}
+
+.szgmc-effort { min-width: 0; display: grid; gap: 4px; overflow-wrap: anywhere; }
+.szgmc-card-actions { flex-wrap: wrap; }
+@container (max-width: 760px) {
+  .szgmc-row { grid-template-columns: 28px minmax(0, 1fr) repeat(3, 28px); }
+  .szgmc-row > select { grid-column: 2 / -1; }
+  .szgmc-effort { grid-column: 2 / -1; }
+  .szgmc-row > .szgmc-btn { grid-column: 2; }
+}
+
+.szgmc-details summary {
+  cursor: pointer;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+}

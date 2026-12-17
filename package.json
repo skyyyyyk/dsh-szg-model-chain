@@ -1,0 +1,82 @@
+{
+  "name": "dsh-szg-model-chain",
+  "version": "0.1.5",
+  "description": "DeepSeek Harness plugin: ordered model fallback. When the primary model cannot continue (quota, auth, unsupported capability), switch to the next model in a configured chain inside the same turn — without changing your saved model selection. · 多模型使用顺序：主模型「此路不通」时按配置的链自动切到备用模型，本轮继续执行。",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "skyyyyyk"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/skyyyyyk/dsh-szg-model-chain.git"
+  },
+  "homepage": "https://github.com/skyyyyyk/dsh-szg-model-chain#readme",
+  "bugs": {
+    "url": "https://github.com/skyyyyyk/dsh-szg-model-chain/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "model-chain",
+    "fallback",
+    "failover",
+    "llm",
+    "cordis"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "lib",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-slots"
+      ]
+    }
+  },
+  "scripts": {
+    "bundle": "node scripts/build_client.mjs",
+    "install-profile": "node scripts/install-into-profile.mjs",
+    "test": "node tests/run-all.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.0.4",
+    "@deepseek-ai/dsh-llm": "^0.2.0-rc.2 || ^0.3.0-rc.1",
+    "@deepseek-ai/dsh-tools": "^0.2.0-rc.2 || ^0.3.0-rc.1",
+    "react": "^18.2.0",
+    "@deepseek-ai/dsh-http-proxy": "^0.2.1-rc.2 || ^0.3.0-rc.1",
+    "@deepseek-ai/schemastery": "~3.19.0"
+  }
+}

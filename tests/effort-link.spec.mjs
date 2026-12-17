@@ -1,0 +1,5 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {createChainLink} from '../src/client/link.ts'
+test('save returns failure then success for retry',async()=>{const old=globalThis.fetch;let ok=false;globalThis.fetch=async()=>({status:500,json:async()=>({ok,error:'failed'})});const link=createChainLink();try{assert.equal(await link.save(true,[]),false);ok=true;assert.equal(await link.save(true,[]),true)}finally{link.dispose();globalThis.fetch=old}})
+test('capability failure is visible and explicit retry succeeds',async()=>{const old=globalThis.fetch;let ok=false;globalThis.fetch=async()=>({status:500,json:async()=>ok?{ok:true,efforts:[{id:'custom'}]}:{ok:false,error:'failed'}});const link=createChainLink();try{await link.loadCapabilities('p','m');assert.match(link.state.getSnapshot().capabilities['["p","m"]'].error,/failed/);ok=true;await link.loadCapabilities('p','m',true);assert.deepEqual(link.state.getSnapshot().capabilities['["p","m"]'].efforts,[{id:'custom',name:'custom'}])}finally{link.dispose();globalThis.fetch=old}})

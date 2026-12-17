@@ -1,0 +1,7 @@
+# dsh-szg-model-chain: insert the plugin row into any DSH profile.
+#
+# The row references this package by name so Node module resolution finds the installed code.
+# All Config fields have schema defaults; override only what you need.
+- insert:
+    - id: szg-model-chain
+      name: dsh-szg-model-chain
